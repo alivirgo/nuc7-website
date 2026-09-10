@@ -1,24 +1,16 @@
 ---
+import { ArrowUpRight } from '@lucide/astro';
 const year = new Date().getFullYear();
 ---
-
 <footer class="footer">
-	<div class="shell footer-row">
-		<div class="footer-copy">
-			<strong>NUC7 Studios</strong><br />
-			Building warm, practical software for early learners and busy parents.<br />
-			Support: <a href="mailto:support@nuc7.com">support@nuc7.com</a><br />
-			&copy; {year} NUC7 Studios
-		</div>
-
-		<div class="footer-links" aria-label="Footer">
-			<a href="/for-parents/" data-stats-event="footer-parents-click">Parents</a>
-			<a href="/apps/" data-stats-event="footer-apps-click">Apps</a>
-			<a href="/guides/" data-stats-event="footer-guides-click">Guides</a>
-			<a href="/comparisons/" data-stats-event="footer-comparisons-click">Comparisons</a>
-			<a href="/privacy-policies/" data-stats-event="footer-privacy-click">Privacy Policies</a>
-			<a href="/about/" data-stats-event="footer-about-click">About</a>
-			<a href="/contact/" data-stats-event="footer-contact-click">Contact</a>
-		</div>
-	</div>
+ <div class="shell">
+  <div class="footer-top"><p>Small apps.<br/><span>Possibility, multiplied.</span></p><a href="/apps/" class="round-link" aria-label="Explore all apps"><ArrowUpRight size={34}/></a></div>
+  <div class="footer-grid">
+   <div><a class="brand" href="/"><span class="brand-mark">n7</span><strong>NUC7 STUDIOS</strong></a><p>Thoughtful software for little learners<br/>and the grown-ups beside them.</p><a href="mailto:support@nuc7.com">support@nuc7.com</a></div>
+   <div><strong>Explore</strong><a href="/apps/kids/">Learning apps</a><a href="/apps/parent-productivity/">Focus &amp; productivity</a><a href="/tools/ai-strong-password-generator/">Password generator</a></div>
+   <div><strong>For families</strong><a href="/for-parents/">Start here</a><a href="/guides/">Parent guides</a><a href="/comparisons/">App comparisons</a></div>
+   <div><strong>The studio</strong><a href="/about/">About NUC7</a><a href="/contact/">Get in touch</a><a href="/privacy-policies/">Privacy policies</a></div>
+  </div>
+  <div class="footer-bottom"><span>&copy; {year} NUC7 Studios</span><span>Made for everyday progress.</span><a href="#top">Back to top &uarr;</a></div>
+ </div>
 </footer>

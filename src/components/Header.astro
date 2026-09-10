@@ -1,42 +1,29 @@
 ---
+import { ArrowUpRight, Menu, X } from '@lucide/astro';
 const pathname = Astro.url.pathname;
-
 const links = [
-	{ href: '/', label: 'Home' },
-	{ href: '/for-parents/', label: 'Parents' },
-	{ href: '/apps/', label: 'Apps' },
-	{ href: '/apps/kids/', label: 'Kids' },
-	{ href: '/apps/parent-productivity/', label: 'Parent Productivity' },
-	{ href: '/guides/', label: 'Guides' },
-	{ href: '/comparisons/', label: 'Compare' },
-	{ href: '/tools/ai-strong-password-generator/', label: 'Tools' },
-	{ href: '/about/', label: 'About' },
-	{ href: '/contact/', label: 'Contact' },
+ { href: '/apps/', label: 'Our apps' },
+ { href: '/guides/', label: 'For parents' },
+ { href: '/comparisons/', label: 'Compare' },
+ { href: '/tools/ai-strong-password-generator/', label: 'Tools' },
+ { href: '/about/', label: 'The studio' },
 ];
 ---
-
 <header class="site-header">
-	<div class="shell header-row">
-		<a class="brand" href="/" data-stats-event="nav-home-click">
-			<span class="brand-mark">N7</span>
-			<span class="brand-copy">
-				<strong>NUC7 Studios</strong>
-				<span>Home-schooling and productivity apps</span>
-			</span>
-		</a>
-
-		<nav class="nav-links" aria-label="Primary">
-			{
-				links.map((link) => (
-					<a
-						href={link.href}
-						aria-current={pathname === link.href ? 'page' : undefined}
-						data-stats-event={`nav-${link.label.toLowerCase()}-click`}
-					>
-						{link.label}
-					</a>
-				))
-			}
-		</nav>
-	</div>
+ <div class="shell header-row">
+  <a class="brand" href="/" aria-label="NUC7 Studios home"><span class="brand-mark">n7</span><span class="brand-copy"><strong>NUC7<span class="brand-studios"> STUDIOS</span></strong></span></a>
+  <button class="menu-toggle icon-button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation"><Menu class="menu-open" size={24}/><X class="menu-close" size={24}/></button>
+  <nav id="primary-navigation" class="nav-links" aria-label="Primary">
+   {links.map(link => <a href={link.href} aria-current={pathname.startsWith(link.href) ? 'page' : undefined}>{link.label}</a>)}
+   <a class="nav-cta" href="/apps/#finder">Find your app <ArrowUpRight size={17}/></a>
+  </nav>
+ </div>
 </header>
+<script>
+ const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+ const nav = document.querySelector('#primary-navigation');
+ const close = () => { toggle?.setAttribute('aria-expanded', 'false'); nav?.classList.remove('is-open'); };
+ toggle?.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); nav?.classList.toggle('is-open', open); });
+ document.addEventListener('keydown', event => { if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { close(); toggle.focus(); } });
+ nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', close));
+</script>

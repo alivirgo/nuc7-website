@@ -1,86 +1,49 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>AI Strong Password Generator | NUC7 Studios</title>
-		<meta
-			name="description"
-			content="Generate strong random passwords or memorable passphrases locally in your browser. Test password strength with a bcrypt-10 cracking-time estimate."
-		/>
-		<link rel="canonical" href="https://nuc7.com/tools/ai-strong-password-generator/" />
-		<meta property="og:title" content="AI Strong Password Generator | NUC7 Studios" />
-		<meta
-			property="og:description"
-			content="A private browser-based password generator with random and memorable modes, live strength feedback, and cracking-time estimates."
-		/>
-		<meta property="og:type" content="website" />
-		<meta property="og:url" content="https://nuc7.com/tools/ai-strong-password-generator/" />
-		<meta name="twitter:card" content="summary" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<link rel="stylesheet" href="./style.css" />
-		<script type="application/ld+json">
-			{
-				"@context": "https://schema.org",
-				"@type": "FAQPage",
-				"mainEntity": [
-					{
-						"@type": "Question",
-						"name": "Is it safe to use an online password generator?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "A password generator is safest when generation happens locally in your browser and the password is never transmitted to a server. This NUC7 Studios tool creates and evaluates passwords client-side only."
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "How long should a strong password be?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "For most accounts, use at least 12 random characters with uppercase letters, lowercase letters, numbers, and symbols. For memorable passphrases, use three or four unrelated words with a number or symbol."
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "Are memorable passphrases better than random passwords?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Random passwords are usually strongest for password managers. Memorable passphrases are useful when you must type or remember the password, especially when the words are unrelated and include separators, numbers, or symbols."
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "Does NUC7 Studios store passwords from this generator?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "No. Password generation, copying, and strength estimation run in the browser. The password value is not stored, tracked, or transmitted by this tool."
-						}
-					}
-				]
-			}
-		</script>
-	</head>
-	<body>
-		<header class="site-header">
-			<a class="brand" href="/" aria-label="NUC7 Studios home">
-				<span class="brand-mark">N7</span>
-				<span>
-					<strong>NUC7 Studios</strong>
-					<small>Home-schooling and productivity apps</small>
-				</span>
-			</a>
-			<nav class="nav-links" aria-label="Primary navigation">
-				<a href="/">Home</a>
-				<a href="/for-parents/">Parents</a>
-				<a href="/apps/">Apps</a>
-				<a href="/guides/">Guides</a>
-				<a href="/comparisons/">Compare</a>
-				<a href="/tools/ai-strong-password-generator/" aria-current="page">Tools</a>
-			</nav>
-		</header>
-
-		<main>
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import { RefreshCw, Copy } from '@lucide/astro';
+import '../../../styles/password-tool.css';
+const schema = {
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it safe to use an online password generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A password generator is safest when generation happens locally in your browser and the password is never transmitted to a server. This NUC7 Studios tool creates and evaluates passwords client-side only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long should a strong password be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For most accounts, use at least 12 random characters with uppercase letters, lowercase letters, numbers, and symbols. For memorable passphrases, use three or four unrelated words with a number or symbol."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are memorable passphrases better than random passwords?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Random passwords are usually strongest for password managers. Memorable passphrases are useful when you must type or remember the password, especially when the words are unrelated and include separators, numbers, or symbols."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does NUC7 Studios store passwords from this generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Password generation, copying, and strength estimation run in the browser. The password value is not stored, tracked, or transmitted by this tool."
+      }
+    }
+  ]
+};
+---
+<Layout title="AI Strong Password Generator" description="Generate random passwords or memorable passphrases locally in your browser. Explore password strength estimates without sending your password to a server." schema={schema}>
+<Header/><main class="password-tool shell">
 			<section class="hero-section">
 				<div class="hero-copy">
 					<p class="eyebrow">Private Security Tool</p>
@@ -162,8 +125,8 @@
 					</div>
 
 					<div class="action-row">
-						<button id="generate-button" class="primary-action" type="button">Generate Password</button>
-						<button id="copy-button" class="secondary-action" type="button">Copy to Clipboard</button>
+						<button id="generate-button" class="button primary-action" type="button"><RefreshCw size={18}/><span>Generate password</span></button>
+						<button id="copy-button" class="button alt secondary-action" type="button" title="Copy password to clipboard" aria-label="Copy password to clipboard"><Copy size={18}/><span data-copy-label>Copy password</span></button>
 					</div>
 					<p id="status-message" class="status-message" aria-live="polite"></p>
 				</div>
@@ -234,14 +197,6 @@
 					</details>
 				</div>
 			</section>
-		</main>
-
-		<footer class="footer">
-			<span>NUC7 Studios</span>
-			<a href="/privacy-policies/">Privacy policies</a>
-			<a href="/contact/">Contact</a>
-		</footer>
-
-		<script src="./script.js" defer></script>
-	</body>
-</html>
+		</main><Footer/>
+<script is:inline src="/tools/ai-strong-password-generator/script.js" defer></script>
+</Layout>

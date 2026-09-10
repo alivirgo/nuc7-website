@@ -1,45 +1,11 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { categoryMeta, statusLabels } from '../lib/catalog';
-import StatusPill from './StatusPill.astro';
-import StoreButtons from './StoreButtons.astro';
-
-interface Props {
-	app: CollectionEntry<'apps'>;
-	showCategory?: boolean;
-}
-
+import { ArrowUpRight } from '@lucide/astro';
+import { statusLabels } from '../lib/catalog';
+interface Props { app: CollectionEntry<'apps'>; showCategory?: boolean; }
 const { app, showCategory = true } = Astro.props;
-const category = categoryMeta[app.data.category];
-const privacyHref = app.data.privacySlug ? `/privacy-policies/${app.data.privacySlug}/` : undefined;
 ---
-
-<article class="app-card">
-	<div class="app-card-image">
-		<img src={app.data.heroImage} alt={app.data.title} loading="lazy" />
-	</div>
-
-	<div class="app-card-body">
-		<div class="card-meta">
-			<StatusPill kind={app.data.status} label={statusLabels[app.data.status]} />
-			{showCategory && <StatusPill kind={app.data.category} label={category.title} />}
-		</div>
-
-		<div>
-			<h3>{app.data.title}</h3>
-			<p>{app.data.tagline}</p>
-		</div>
-
-		<p>{app.data.summary}</p>
-
-		<ul class="highlights">
-			{app.data.highlights.slice(0, 3).map((item) => <li>{item}</li>)}
-		</ul>
-
-		<StoreButtons
-			detailsHref={`/apps/${app.id}/`}
-			playStoreUrl={app.data.playStoreUrl}
-			privacyHref={privacyHref}
-		/>
-	</div>
+<article class:list={['app-card', 'app-' + app.id]} data-app-category={app.data.category} data-app-status={app.data.status} data-app-search={(app.data.title + ' ' + app.data.tagline).toLowerCase()}>
+ <a class="app-card-image" href={'/apps/' + app.id + '/'} tabindex="-1" aria-hidden="true"><img src={app.data.heroImage} alt="" width="1024" height="768" loading="lazy"/><span class="app-image-arrow"><ArrowUpRight size={24}/></span></a>
+ <div class="app-card-body"><div class="card-meta"><span class:list={['pill',app.data.status]}>{statusLabels[app.data.status]}</span>{showCategory && <span class="app-category">{app.data.category === 'kids' ? 'LEARN & GROW' : 'FOCUS & SIMPLIFY'}</span>}</div><h3><a href={'/apps/' + app.id + '/'}>{app.data.title}</a></h3><p>{app.data.tagline}</p><div class="app-card-bottom"><a class="text-link" href={'/apps/' + app.id + '/'} data-stats-event="app-details-click">Meet the app <ArrowUpRight size={18}/></a>{app.data.playStoreUrl && <a class="store-link" href={app.data.playStoreUrl} target="_blank" rel="noreferrer" data-stats-event="play-store-click">Google Play <ArrowUpRight size={15}/></a>}</div></div>
 </article>

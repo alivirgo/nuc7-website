@@ -1,5 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
+import ArticleHeader from '../../components/ArticleHeader.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import { schemaDate } from '../../lib/dates';
 import CompetitorMatrix from '../../components/CompetitorMatrix.astro';
 import DirectAnswer from '../../components/DirectAnswer.astro';
 import FAQBlock from '../../components/FAQBlock.astro';
@@ -23,7 +26,7 @@ export async function getStaticPaths() {
 }
 
 const { comparison } = Astro.props;
-const { Content } = await render(comparison);
+const { Content, headings } = await render(comparison);
 const ourApp = allApps.find((app) => app.id === comparison.data.ourApp);
 const relatedApps = comparison.data.relatedApps
 	.map((id) => allApps.find((app) => app.id === id))
@@ -43,7 +46,7 @@ const schema = [
 		headline: comparison.data.title,
 		description: comparison.data.summary,
 		image: new URL(comparison.data.heroImage, Astro.site).href,
-		dateModified: comparison.data.lastReviewed ?? '2026-06-04',
+		dateModified: schemaDate(comparison.data.lastReviewed),
 		author: {
 			'@type': 'Organization',
 			name: 'NUC7 Studios',
@@ -77,28 +80,14 @@ const schema = [
 <Layout title={comparison.data.title} description={comparison.data.summary} image={comparison.data.heroImage} schema={schema}>
 	<Header />
 	<main>
-		<section class="section">
-			<div class="shell hero-grid">
-				<div class="hero-copy">
-					<span class="eyebrow">{comparison.data.eyebrow}</span>
-					<h1 class="section-title">{comparison.data.title}</h1>
-					<p class="section-copy">{comparison.data.summary}</p>
-					<DirectAnswer answer={comparison.data.directAnswer} points={comparison.data.answerPoints} />
-				</div>
-
-				<div class="hero-visual">
-					<div class="hero-image-frame compact">
-						<img src={comparison.data.heroImage} alt={comparison.data.title} />
-					</div>
-				</div>
-			</div>
-		</section>
+        <ArticleHeader title={comparison.data.title} summary={comparison.data.summary} eyebrow={comparison.data.eyebrow} image={comparison.data.heroImage} section="Comparisons" sectionHref="/comparisons/" reviewed={comparison.data.lastReviewed}/>
+        <section class="section tight"><div class="shell"><DirectAnswer answer={comparison.data.directAnswer} points={comparison.data.answerPoints}/></div></section>
 
 		<section class="section tone-paper">
 			<div class="shell split-grid">
 				<article class="info-card page-prose">
 					<p class="notice">
-						<strong>Independent comparison:</strong> NUC7 Studios is not affiliated with the compared
+						<strong>Publisher disclosure:</strong> Written by the maker of the NUC7 app. NUC7 Studios is not affiliated with the compared
 						apps unless stated otherwise. Competitor names are used only to help parents identify
 						which products are being compared.
 					</p>
@@ -116,7 +105,7 @@ const schema = [
 							<p><em>May be better for:</em> {competitor.mayBeBetterFor}</p>
 						</div>
 					))}
-					<h3>Search questions covered</h3>
+					<h3>Topics covered</h3>
 					<ul class="answer-points">
 						{comparison.data.searchIntents.map((intent) => <li>{intent}</li>)}
 					</ul>

@@ -3,6 +3,7 @@ import { getEntry, render } from 'astro:content';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Layout from '../layouts/Layout.astro';
+import { ArrowUpRight } from '@lucide/astro';
 
 const contact = await getEntry('pages', 'contact');
 if (!contact) {
@@ -17,27 +18,44 @@ const { Content } = await render(contact);
 		<section class="section">
 			<div class="shell">
 				<span class="eyebrow">Contact</span>
-				<h1 class="section-title">{contact.data.title}</h1>
+				<h1 class="section-index-title">Let's make your<br/><em>next step easier.</em></h1>
 				<p class="section-copy">{contact.data.summary}</p>
 			</div>
 		</section>
 
 		<section class="section tone-paper">
 			<div class="shell contact-grid">
-				<article class="contact-card page-prose">
+				<article class="contact-card page-prose contact-intro">
+					<h2>A question?<br/>We're listening.</h2>
 					<Content />
 				</article>
 
-				<div class="contact-card">
-					<strong>Support email</strong>
-					<p><a href="mailto:support@nuc7.com">support@nuc7.com</a></p>
-					<p class="muted">
-						Use the app name and device details when you are reporting a bug or asking for help
-						with a Play Store build.
-					</p>
-				</div>
+				<form class="contact-form">
+					<label>What is it about?<select name="topic"><option value="support">App support</option><option value="release">Release &amp; testing availability</option><option value="privacy">Privacy question</option><option value="other">Something else</option></select></label>
+					<label>App name<input name="app" placeholder="For example, TraceLearn Kids" maxlength="160"/></label>
+					<label>Your message<textarea name="message" required maxlength="4000" placeholder="Tell us a little about what you need."></textarea></label>
+					<button class="button" type="submit">Open email draft <ArrowUpRight size={18}/></button>
+					<p class="form-note">Opens your email app with a draft to support@nuc7.com. Nothing is sent until you send it.</p>
+					<p class="form-status" role="status"></p>
+					<noscript><a href="mailto:support@nuc7.com">Email support@nuc7.com directly</a></noscript>
+				</form>
 			</div>
 		</section>
 	</main>
 	<Footer />
 </Layout>
+<script>
+ const form = document.querySelector<HTMLFormElement>('.contact-form');
+ const params = new URLSearchParams(location.search);
+ const appInput = form?.elements.namedItem('app') as HTMLInputElement | null;
+ const topicInput = form?.elements.namedItem('topic') as HTMLSelectElement | null;
+ if (appInput) appInput.value = (params.get('app') || '').slice(0,160);
+ if (topicInput && ['support','release','privacy','other'].includes(params.get('topic') || '')) topicInput.value = params.get('topic')!;
+ form?.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const subject = 'NUC7 ' + (topicInput?.selectedOptions[0]?.textContent || 'Support') + (data.get('app') ? ': ' + data.get('app') : '');
+  window.location.href = 'mailto:support@nuc7.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(String(data.get('message') || ''));
+  const status = form.querySelector('.form-status'); if (status) status.textContent = 'Your email draft is ready to open. If no email app opens, email support@nuc7.com directly.';
+ });
+</script>

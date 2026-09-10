@@ -1,0 +1,6 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Props { title: string; summary: string; eyebrow: string; image: string; section: string; sectionHref: string; reviewed?: string; }
+const { title, summary, eyebrow, image, section, sectionHref, reviewed } = Astro.props;
+---
+<section class="article-header"><div class="shell"><Breadcrumbs items={[{label:section,href:sectionHref},{label:title}]}/><div class="editorial-heading"><div><span class="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{summary}</p><div class="article-meta"><span>By NUC7 Studios</span>{reviewed && <span>Last reviewed: {reviewed}</span>}</div></div><img src={image} alt="" width="480" height="480"/></div></div></section>

@@ -339,13 +339,10 @@ export function appToSoftwareSchema(app: CollectionEntry<'apps'>, url: URL) {
 		description: app.data.summary,
 		...(app.data.playStoreUrl ? { sameAs: [app.data.playStoreUrl] } : {}),
 		...(app.data.packageName ? { identifier: app.data.packageName } : {}),
-		offers: {
-			'@type': 'Offer',
-			availability:
-				app.data.status === 'public' ? 'https://schema.org/InStock' : 'https://schema.org/LimitedAvailability',
-			price: '0',
-			priceCurrency: 'USD',
-		},
+		publisher: { '@type': 'Organization', name: 'NUC7 Studios', url: url.origin },
+		featureList: app.data.highlights,
+		...(app.data.status === 'public' && app.data.playStoreUrl ? { downloadUrl: app.data.playStoreUrl } : {}),
+		creativeWorkStatus: app.data.status === 'public' ? 'Published' : 'Closed testing',
 	};
 }
 

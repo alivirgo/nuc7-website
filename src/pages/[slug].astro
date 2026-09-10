@@ -1,5 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
+import ArticleHeader from '../components/ArticleHeader.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import { schemaDate } from '../lib/dates';
 import ComparisonTable from '../components/ComparisonTable.astro';
 import DirectAnswer from '../components/DirectAnswer.astro';
 import FAQBlock from '../components/FAQBlock.astro';
@@ -23,7 +26,7 @@ export async function getStaticPaths() {
 }
 
 const { hub } = Astro.props;
-const { Content } = await render(hub);
+const { Content, headings } = await render(hub);
 const faqs = hubFaqs[hub.id] ?? [];
 const relatedApps = hub.data.relatedApps
 	.map((id) => allApps.find((app) => app.id === id))
@@ -54,30 +57,16 @@ const schema = [
 <Layout title={hub.data.title} description={hub.data.summary} image={hub.data.heroImage} schema={schema}>
 	<Header />
 	<main>
-		<section class="section">
-			<div class="shell hero-grid">
-				<div class="hero-copy">
-					<span class="eyebrow">{hub.data.eyebrow}</span>
-					<h1 class="section-title">{hub.data.title}</h1>
-					<p class="section-copy">{hub.data.summary}</p>
-					<DirectAnswer answer={hub.data.directAnswer} points={hub.data.answerPoints} />
-				</div>
-
-				<div class="hero-visual">
-					<div class="hero-image-frame compact">
-						<img src={hub.data.heroImage} alt={hub.data.title} />
-					</div>
-				</div>
-			</div>
-		</section>
+        <ArticleHeader title={hub.data.title} summary={hub.data.summary} eyebrow={hub.data.eyebrow} image={hub.data.heroImage} section="For parents" sectionHref="/for-parents/" reviewed={hub.data.lastReviewed}/>
+        <section class="section tight"><div class="shell"><DirectAnswer answer={hub.data.directAnswer} points={hub.data.answerPoints}/></div></section>
 
 		<section class="section tone-paper">
-			<div class="shell split-grid">
+			<div class="shell article-layout">
 				<article class="info-card page-prose">
 					<Content />
 				</article>
 
-				<aside class="info-card">
+				<aside class="info-card"><TableOfContents headings={headings}/>
 					<h3>Questions this page answers</h3>
 					<ul class="answer-points">
 						{hub.data.searchIntents.map((intent) => <li>{intent}</li>)}

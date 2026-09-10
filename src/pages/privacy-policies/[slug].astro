@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 
 export async function getStaticPaths() {
 	const entries = await getCollection('privacy');
@@ -21,6 +22,7 @@ const { Content } = await render(policy);
 	<main>
 		<section class="section">
 			<div class="shell">
+				<Breadcrumbs items={[{label:'Privacy policies',href:'/privacy-policies/'},{label:policy.data.appName}]}/>
 				<span class="eyebrow">Privacy Policy</span>
 				<h1 class="section-title">{policy.data.appName}</h1>
 				<p class="section-copy">{policy.data.description}</p>

@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import AppCard from '../../components/AppCard.astro';
+import Catalog from '../../components/Catalog.astro';
+import AppFinder from '../../components/AppFinder.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import DirectAnswer from '../../components/DirectAnswer.astro';
 import FAQBlock from '../../components/FAQBlock.astro';
@@ -41,10 +43,10 @@ const schema = [
 		<section class="section">
 			<div class="shell">
 				<span class="eyebrow">All Apps</span>
-				<h1 class="section-title">Everything in the NUC7 Studios lineup.</h1>
+				<h1 class="section-title">A small app.<br/>A fresh possibility.</h1>
 				<p class="section-copy">
-					Public releases and closed-testing apps live together here so the studio reads like a
-					connected body of work rather than isolated launches.
+					Find a companion for learning, discovery, or a more focused day. Explore the public
+					releases and see what's taking shape in the studio.
 				</p>
 				<DirectAnswer
 					eyebrow="App Finder"
@@ -52,12 +54,11 @@ const schema = [
 					answer="Parents should start with TraceLearn Kids for tracing, English 1 for early vocabulary, Math 1 for first-number confidence, and Curiosity 1 for exploration. Parent productivity users should look at Why Did I Open My Phone for intentional device use and AI Maths Calculator for practical math help."
 				/>
 
-				<div class="app-grid" style="margin-top: 1.5rem;">
-					{apps.map((app) => <AppCard app={app} />)}
-				</div>
+				<Catalog apps={apps} />
 			</div>
 		</section>
 
+		<section class="section finder-band"><div class="shell"><AppFinder apps={apps}/></div></section>
 		<section class="section tone-paper">
 			<div class="shell">
 				<ComparisonTable apps={apps} />

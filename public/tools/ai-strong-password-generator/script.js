@@ -356,12 +356,12 @@
 		}
 
 		elements.copyButton.classList.add("copied");
-		elements.copyButton.textContent = "Copied";
+		elements.copyButton.querySelector('[data-copy-label]').textContent = "Copied";
 		setStatus("Copied to clipboard.");
 
 		window.setTimeout(() => {
 			elements.copyButton.classList.remove("copied");
-			elements.copyButton.textContent = "Copy to Clipboard";
+			elements.copyButton.querySelector('[data-copy-label]').textContent = "Copy password";
 		}, 1400);
 	}
 

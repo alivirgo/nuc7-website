@@ -1,0 +1,5 @@
+---
+interface Props { headings: {depth: number; slug: string; text: string}[]; }
+const { headings } = Astro.props;
+---
+{headings.length > 0 && <nav class="article-toc" aria-label="On this page"><strong>ON THIS PAGE</strong>{headings.filter(heading => heading.depth === 2).map(heading => <a href={'#' + heading.slug}>{heading.text}</a>)}<a href="/apps/#finder">Find an app for your family &rarr;</a></nav>}

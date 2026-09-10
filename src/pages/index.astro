@@ -1,239 +1,48 @@
 ---
 import { getCollection } from 'astro:content';
+import { ArrowUpRight, ArrowRight, BookOpen, ShieldCheck, Timer } from '@lucide/astro';
 import AppCard from '../components/AppCard.astro';
-import DirectAnswer from '../components/DirectAnswer.astro';
+import AppFinder from '../components/AppFinder.astro';
 import FAQBlock from '../components/FAQBlock.astro';
 import Footer from '../components/Footer.astro';
 import GuideCard from '../components/GuideCard.astro';
 import Header from '../components/Header.astro';
 import Layout from '../layouts/Layout.astro';
-import { breadcrumbSchema, faqsToSchema, itemListSchema, siteFaqs } from '../lib/aeo';
-import { byCategory, categoryMeta, sortApps } from '../lib/catalog';
-
+import { faqsToSchema, itemListSchema, siteFaqs } from '../lib/aeo';
+import { sortApps } from '../lib/catalog';
 const apps = (await getCollection('apps')).sort(sortApps);
-const guides = (await getCollection('guides')).filter((guide) =>
-	[
-		'best-learning-apps-for-preschoolers',
-		'how-to-choose-a-safe-kids-learning-app',
-		'how-to-build-a-5-minute-learning-routine',
-	].includes(guide.id),
-);
-const featuredApps = apps.filter((app) => app.data.featured);
-const kidsApps = byCategory(apps, 'kids');
-const adultApps = byCategory(apps, 'adults');
-const upcomingApps = apps.filter((app) => app.data.status === 'closed-testing');
-const pageUrl = new URL(Astro.url.pathname, Astro.site);
-const schema = [
-	breadcrumbSchema([{ name: 'Home', href: '/' }], pageUrl),
-	itemListSchema(
-		apps.map((app) => ({
-			title: app.data.title,
-			href: `/apps/${app.id}/`,
-		})),
-		pageUrl,
-	),
-	faqsToSchema(siteFaqs, pageUrl),
-];
+const guides = (await getCollection('guides')).filter(g => ['best-learning-apps-for-preschoolers','how-to-choose-a-safe-kids-learning-app','how-to-build-a-5-minute-learning-routine'].includes(g.id));
+const pageUrl = new URL('/', Astro.site);
+const schema = [itemListSchema(apps.map(app => ({title: app.data.title, href: '/apps/' + app.id + '/'})), pageUrl), faqsToSchema(siteFaqs, pageUrl)];
 ---
-
-<Layout schema={schema}>
-	<Header />
-
-	<main>
-		<section class="hero">
-			<div class="shell hero-grid">
-				<div class="hero-copy">
-					<span class="eyebrow">NUC7 Studios</span>
-					<h1 class="hero-title">Apps for calmer learning and cleaner focus.</h1>
-					<p class="hero-summary">
-						NUC7 Studios builds bright home-schooling companions for young learners and
-						practical productivity tools for parents who want less friction on the devices they
-						already use every day.
-					</p>
-
-					<div class="hero-actions">
-						<a class="button" href="/for-parents/" data-stats-event="hero-parents-click">Start as a parent</a>
-						<a class="button" href="/apps/kids/" data-stats-event="hero-kids-click">Explore kids apps</a>
-						<a class="button alt" href="/apps/parent-productivity/" data-stats-event="hero-parent-productivity-click">Explore parent productivity</a>
-						<a class="button ghost" href="/privacy-policies/" data-stats-event="hero-privacy-click">Privacy policies</a>
-					</div>
-
-					<div class="hero-notes">
-						<div class="hero-note">
-							<strong>Small tools, clear jobs</strong>
-							<span>Each app is focused enough to feel friendly instead of overwhelming.</span>
-						</div>
-						<div class="hero-note">
-							<strong>Privacy-first by default</strong>
-							<span>Especially for child-centered products, we keep the legal surface explicit.</span>
-						</div>
-						<div class="hero-note">
-							<strong>Built around daily routines</strong>
-							<span>Morning practice, quiet focus, and repeat use matter more than novelty.</span>
-						</div>
-					</div>
-				</div>
-
-				<div class="hero-visual">
-					<div class="hero-image-frame">
-						<img
-							src="/images/hero-studio.png"
-							alt="Illustrated NUC7 studio scene showing kids learning and parent productivity tools"
-						/>
-					</div>
-
-					<div class="hero-kicker">
-						<div>
-							<strong>{kidsApps.length} Kids titles</strong>
-							<span>Tracing, counting, and curiosity-led home practice.</span>
-						</div>
-						<div>
-							<strong>{adultApps.length} Parent tools</strong>
-							<span>Parent productivity tools for attention, intent, and follow-through.</span>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<section class="section tight">
-			<div class="shell">
-				<DirectAnswer
-					eyebrow="Parent Answer"
-					title="Which NUC7 app should I choose first?"
-					answer="For most parents starting with early learning, TraceLearn Kids is the best first NUC7 app because tracing supports letters, numbers, patterns, and handwriting readiness. Choose English 1 when the goal is early vocabulary, Math 1 for number confidence, and Curiosity 1 for parent-guided exploration."
-					points={[
-						'Tracing and handwriting readiness: TraceLearn Kids',
-						'Early English vocabulary: English 1 - MnM Home Schooling',
-						'Counting and first-number confidence: Math 1 - MnM Home Schooling',
-						'Discovery and observation prompts: Curiosity 1 - MnM Home Schooling',
-					]}
-				/>
-			</div>
-		</section>
-
-		<section class="section tone-paper">
-			<div class="shell">
-				<span class="eyebrow">Two Domains</span>
-				<h2 class="section-title">One studio, two different rhythms.</h2>
-				<p class="section-copy">
-					The kids line is playful, guided, and routine-friendly. The parent productivity line is
-					calmer and more practical, aimed at reducing distraction rather than adding more life admin.
-				</p>
-
-				<div class="split-grid" style="margin-top: 1.5rem;">
-					<a class="category-card" href="/apps/kids/" data-stats-event="category-kids-click">
-						<div class="category-visual">
-							<img src={categoryMeta.kids.image} alt={categoryMeta.kids.title} loading="lazy" />
-						</div>
-						<div>
-							<h3>{categoryMeta.kids.title}</h3>
-							<p>{categoryMeta.kids.copy}</p>
-						</div>
-					</a>
-
-					<a class="category-card" href="/apps/parent-productivity/" data-stats-event="category-parent-productivity-click">
-						<div class="category-visual">
-							<img
-								src={categoryMeta.adults.image}
-								alt={categoryMeta.adults.title}
-								loading="lazy"
-							/>
-						</div>
-						<div>
-							<h3>{categoryMeta.adults.title}</h3>
-							<p>{categoryMeta.adults.copy}</p>
-						</div>
-					</a>
-				</div>
-			</div>
-		</section>
-
-		<section class="section">
-			<div class="shell">
-				<span class="eyebrow">Public Apps</span>
-				<h2 class="section-title">Ready for families right now.</h2>
-				<p class="section-copy">
-					The current public releases set the tone for the studio: approachable, legible, and
-					focused on the moment when a learner actually picks up the device.
-				</p>
-
-				<div class="app-grid" style="margin-top: 1.5rem;">
-					{featuredApps.map((app) => <AppCard app={app} />)}
-				</div>
-			</div>
-		</section>
-
-		<section class="section tone-sun">
-			<div class="shell">
-				<span class="eyebrow">In Testing</span>
-				<h2 class="section-title">The next wave is already taking shape.</h2>
-				<p class="section-copy">
-					Closed-testing apps are already part of the studio story, even before they reach open
-					release. The website is ready to surface them without pretending they are already
-					generally available.
-				</p>
-
-				<div class="app-grid" style="margin-top: 1.5rem;">
-					{upcomingApps.map((app) => <AppCard app={app} />)}
-				</div>
-			</div>
-		</section>
-
-		<section class="section tight tone-mint">
-			<div class="shell">
-				<div class="value-grid">
-					<div class="value-tile">
-						<strong>Designed for repeat use</strong>
-						<span>We care about what an app feels like on the tenth session, not just the first.</span>
-					</div>
-					<div class="value-tile">
-						<strong>Friendly to non-technical parents</strong>
-						<span>Families should be able to find the right tool without decoding jargon.</span>
-					</div>
-					<div class="value-tile">
-						<strong>Progress without noise</strong>
-						<span>Parent productivity tools are built to protect attention instead of gamifying every task.</span>
-					</div>
-					<div class="value-tile">
-						<strong>Legal clarity stays visible</strong>
-						<span>Privacy policies remain easy to find because trust should not hide in the footer.</span>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<section class="section">
-			<div class="shell">
-				<span class="eyebrow">Parent Guides</span>
-				<h2 class="section-title">Useful answers before app choice.</h2>
-				<p class="section-copy">
-					These guides turn common parent searches into practical recommendations, routines,
-					and safety checks.
-				</p>
-				<div class="guide-grid" style="margin-top: 1.5rem;">
-					{guides.map((guide) => (
-						<GuideCard
-							href={`/guides/${guide.id}/`}
-							title={guide.data.title}
-							summary={guide.data.summary}
-							label={guide.data.eyebrow}
-						/>
-					))}
-				</div>
-			</div>
-		</section>
-
-		<section class="section tone-paper">
-			<div class="shell">
-				<FAQBlock
-					title="Fast answers for parents"
-					intro="Natural answers to the questions parents are most likely to ask before choosing a kids learning app."
-					faqs={siteFaqs}
-				/>
-			</div>
-		</section>
-	</main>
-
-	<Footer />
+<Layout title="NUC7 Studios" description="Discover NUC7 Studios: Android learning apps for tracing and early English, thoughtful focus tools, and practical guides for parents. Find your family's next small step." image="/images/studio-playground.webp" schema={schema}>
+ <Header/>
+ <main id="main-content">
+  <section class="studio-hero">
+   <img class="studio-scene" src="/images/studio-playground.webp" alt="Colorful sculptural letters, numbers and a tracing tablet in a playful learning studio" width="1536" height="1024" fetchpriority="high"/>
+   <div class="shell studio-hero-inner">
+    <div class="studio-hero-copy"><span class="eyebrow"><span class="live-dot"></span> SMALL APPS. BIG LITTLE MOMENTS.</span>
+     <h1>NUC7<br/>Studios<span class="title-dot">.</span></h1>
+     <p class="hero-manifesto">A little learning.<br/>A little focus. <em>A lot of possibility.</em></p>
+     <p class="hero-description">Thoughtful apps for curious kids and busy grown-ups. Built to make everyday progress feel good.</p>
+     <div class="hero-actions"><a class="button" href="#explore" data-stats-event="hero-explore-click">Meet your next app <ArrowUpRight size={20}/></a><a class="text-link" href="/about/">Inside the studio <ArrowRight size={17}/></a></div>
+    </div>
+    <div class="hero-caption"><span>THE NUC7 PLAYGROUND</span><span>Learning starts with a little curiosity.</span></div>
+   </div>
+  </section>
+  <div class="studio-strip"><div class="shell"><span><BookOpen size={18}/> Made for early learning</span><span><Timer size={18}/> Fits real-life routines</span><span><ShieldCheck size={18}/> Clear privacy policies</span><a href="/for-parents/">A good place to begin <ArrowUpRight size={17}/></a></div></div>
+  <section class="section" id="explore"><div class="shell">
+   <div class="section-heading"><div><span class="eyebrow">01 / THE APP COLLECTION</span><h2 class="section-title">Little steps.<br/><span class="muted">Lovely beginnings.</span></h2></div><p class="section-copy">From the first traced letter to a more intentional day. Find a small tool for the moment you're in.</p></div>
+   <div class="featured-grid">{apps.filter(a => a.data.status === 'public').map(app => <AppCard app={app}/>)}</div>
+   <div class="collection-link"><span>More ideas are taking shape in the studio.</span><a class="text-link" href="/apps/">Explore all {apps.length} apps <ArrowUpRight size={18}/></a></div>
+  </div></section>
+  <section class="section finder-band"><div class="shell"><AppFinder apps={apps}/></div></section>
+  <section class="section focus-section"><div class="shell focus-layout">
+   <div class="focus-art"><img src="/images/apps/why-phone-cover.png" alt="Why Did I Open My Phone concept artwork" loading="lazy" width="1024" height="1024"/><span class="art-caption">IN THE STUDIO / CLOSED TESTING</span></div>
+   <div class="focus-copy"><span class="eyebrow">02 / ROOM TO FOCUS</span><h2 class="section-title">For the grown-ups<br/>with 27 tabs open.<br/><em>Mentally, too.</em></h2><p>Life is full. Your phone doesn't have to make it fuller. Meet our in-development tools for clearer intentions and practical problem solving.</p><a class="button" href="/apps/parent-productivity/">Find a little focus <ArrowUpRight size={19}/></a><div class="focus-footnote"><span>WHY DID I OPEN MY PHONE?</span><span>AI MATHS CALCULATOR</span></div></div>
+  </div></section>
+  <section class="section philosophy"><div class="shell"><span class="eyebrow">03 / OUR KIND OF PROGRESS</span><div class="philosophy-heading"><h2>Less pressure.<br/>More <em>possibility.</em></h2><p>We build companions for everyday life. A chance to try again. A moment to pay attention. Something small that makes the next step easier.</p></div><div class="principles"><div><span>01</span><h3>One clear purpose.</h3><p>Tracing, vocabulary, counting, focus. Every app starts with a specific job.</p></div><div><span>02</span><h3>At your family's pace.</h3><p>Short, repeatable practice that leaves room for life beyond the screen.</p></div><div><span>03</span><h3>Trust is part of it.</h3><p>Published policies and honest availability. Know what you're choosing.</p></div></div></div></section>
+  <section class="section"><div class="shell"><div class="section-heading"><div><span class="eyebrow">04 / THE PARENT NOTEBOOK</span><h2 class="section-title">Good questions.<br/>Useful answers.</h2></div><a class="text-link" href="/guides/">Open the notebook <ArrowUpRight size={20}/></a></div><div class="guide-grid">{guides.map(guide => <GuideCard href={'/guides/' + guide.id + '/'} title={guide.data.title} summary={guide.data.summary} label={guide.data.eyebrow}/>)}</div></div></section>
+  <section class="section faq-section"><div class="shell"><FAQBlock title="A few things you might be wondering." intro="A little clarity before you choose." faqs={siteFaqs}/></div></section>
+ </main><Footer/>
 </Layout>

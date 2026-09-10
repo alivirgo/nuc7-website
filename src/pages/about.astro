@@ -14,17 +14,20 @@ const { Content } = await render(about);
 <Layout title={about.data.title} description={about.data.summary}>
 	<Header />
 	<main>
-		<section class="section">
+		<section class="about-hero">
 			<div class="shell">
 				<span class="eyebrow">About</span>
-				<h1 class="section-title">{about.data.title}</h1>
-				<p class="section-copy">{about.data.summary}</p>
+				<h1>NUC7 Studios.<br/>Made for the<br/><em>little things.</em></h1>
+				<p>First letters. Fresh questions. A moment of focus. We build thoughtful apps around the small steps that make up everyday life.</p>
+				<a class="button" href="/apps/">Explore our apps &nearr;</a>
 			</div>
 		</section>
 
+		<img class="about-banner" src="/images/studio-playground.webp" alt="The NUC7 learning playground: letters, numbers and creative possibilities" width="1536" height="1024" loading="lazy"/>
 		<section class="section tone-paper">
 			<div class="shell">
 				<article class="info-card page-prose">
+					<h2>{about.data.title}</h2><p>{about.data.summary}</p>
 					<Content />
 				</article>
 			</div>
