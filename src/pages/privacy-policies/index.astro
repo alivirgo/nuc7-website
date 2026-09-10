@@ -14,26 +14,27 @@ const missingPolicies = [
 <Layout title="Privacy Policies" description="Public privacy policies for NUC7 Studios applications.">
 	<Header />
 	<main>
-		<section class="section">
+		<section class="page-index-hero">
 			<div class="shell">
 				<span class="eyebrow">Legal</span>
 				<h1 class="section-index-title">Your trust.<br/><em>Our responsibility.</em></h1>
-				<p class="section-copy">
+				<p class="section-copy policy-intro">
 					Understand how each app handles data. Choose your app below for its published privacy
 					policy, audience, and support details.
 				</p>
+				<div class="index-aside"><strong>WHY THIS IS HERE</strong><p>These pages are linked from app listings and support. Each one names its audience and last updated date.</p><a href="#policy-list">Choose an app &darr;</a></div>
 			</div>
 		</section>
 
-		<section class="section tone-paper">
-			<div class="shell policy-grid">
+		<section class="section tone-paper" id="policy-list">
+			<div class="shell"><div class="list-intro"><h2>Choose an app.</h2><p>{policies.length} published privacy policies, kept stable for support and store listings.</p></div><div class="policy-grid">
 				{policies.map((policy) => (
 					<a class="policy-card" href={`/privacy-policies/${policy.id}/`}>
 						<h3>{policy.data.appName}</h3>
 						<p>{policy.data.description}</p>
 						<p class="muted">Last updated: {policy.data.lastUpdated}</p>
 					</a>
-				))}
+				))}</div>
 			</div>
 		</section>
 

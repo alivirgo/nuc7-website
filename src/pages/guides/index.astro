@@ -35,7 +35,7 @@ const schema = [
 >
 	<Header />
 	<main>
-		<section class="section">
+		<section class="page-index-hero">
 			<div class="shell">
 				<span class="eyebrow">Parent Guides</span>
 				<h1 class="section-index-title">The parent<br/><em>notebook.</em></h1>
@@ -43,11 +43,13 @@ const schema = [
 					These guides are written around real parent questions: what app to choose, what age it
 					fits, how to use it at home, and how to keep practice calm and privacy-aware.
 				</p>
+				<div class="index-aside"><strong>WHAT YOU'LL FIND HERE</strong><p>App picks, short routines, privacy checks, and age-by-age learning ideas.</p><a href="#guide-list">Jump to the notebook &darr;</a></div>
 			</div>
 		</section>
 
-		<section class="section tone-paper">
-			<div class="shell guide-grid">
+		<section class="section tone-paper" id="guide-list">
+			<div class="shell">
+				<div class="list-intro"><h2>Start with a question.</h2><p>{guides.length} practical answers for the next learning moment.</p></div><div class="guide-grid">
 				{guides.map((guide) => (
 					<GuideCard
 						href={`/guides/${guide.id}/`}
@@ -55,7 +57,7 @@ const schema = [
 						summary={guide.data.summary}
 						label={guide.data.eyebrow}
 					/>
-				))}
+				))}</div>
 			</div>
 		</section>
 

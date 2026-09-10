@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ArrowUpRight, Check, Sparkles } from '@lucide/astro';
+import AppCard from './AppCard.astro';
+import ComparisonTable from './ComparisonTable.astro';
+import FAQBlock from './FAQBlock.astro';
+import GuideCard from './GuideCard.astro';
+interface Props { apps: CollectionEntry<'apps'>[]; guides?: CollectionEntry<'guides'>[]; meta: {title:string;strap:string;copy:string;image:string}; answer: string; faqs: {question:string;answer:string}[]; kicker: string; }
+const { apps, guides = [], meta, answer, faqs, kicker } = Astro.props;
+---
+<section class="collection-hero"><div class="shell collection-hero-grid"><div><a class="back-link" href="/apps/">&larr; All apps</a><span class="eyebrow">{kicker}</span><h1>{meta.title}</h1><p class="collection-strap">{meta.strap}</p><p class="collection-copy">{meta.copy}</p><a class="button" href="#collection-apps">See the apps <ArrowUpRight size={18}/></a></div><div class="collection-hero-art"><img src={meta.image} alt="" width="1024" height="640" fetchpriority="high"/><span><Sparkles size={14}/> SMALL TOOLS, CLEAR PURPOSE</span></div></div></section>
+<section class="collection-promise"><div class="shell"><div><Check size={18}/> Short, repeatable sessions</div><div><Check size={18}/> Built around one clear job</div><div><Check size={18}/> Honest release status</div><div><Check size={18}/> Privacy policies in plain sight</div></div></section>
+<section class="section tight" id="collection-apps"><div class="shell"><div class="answer-box collection-answer"><span class="answer-eyebrow">A useful place to start</span><p>{answer}</p></div><div class="app-grid collection-grid">{apps.map(app => <AppCard app={app} showCategory={false}/>)}</div></div></section>
+<section class="section tone-paper"><div class="shell"><ComparisonTable apps={apps} title="Compare the collection at a glance"/></div></section>
+{guides.length > 0 && <section class="section"><div class="shell"><div class="section-heading"><div><span class="eyebrow">Keep exploring</span><h2 class="section-title">Answers for the<br/><em>next question.</em></h2></div><a class="text-link" href="/guides/">Open all guides <ArrowUpRight size={18}/></a></div><div class="guide-grid">{guides.map(guide => <GuideCard href={'/guides/' + guide.id + '/'} title={guide.data.title} summary={guide.data.summary} label={guide.data.eyebrow}/>)}</div></div></section>}
+<section class="section faq-section"><div class="shell"><FAQBlock title="Before you choose." intro="Clear answers for parents and users comparing this line." faqs={faqs}/></div></section>

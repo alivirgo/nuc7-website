@@ -52,7 +52,7 @@ const schema = [
 >
 	<Header />
 	<main>
-		<section class="section">
+		<section class="page-index-hero">
 			<div class="shell">
 				<span class="eyebrow">App Comparisons</span>
 				<h1 class="section-index-title">Different apps.<br/><em>Your kind of fit.</em></h1>
@@ -60,11 +60,12 @@ const schema = [
 					These pages compare NUC7 apps with popular learning and productivity tools so parents can
 					see when a focused NUC7 app makes sense, and when a broader app may be the better fit.
 				</p>
+				<div class="index-aside"><strong>READ WITH CARE</strong><p>Publisher-written comparisons. Features, pricing, and privacy can change on third-party apps.</p><a href="#comparison-list">See the comparisons &darr;</a></div>
 			</div>
 		</section>
 
-		<section class="section tone-paper">
-			<div class="shell guide-grid">
+		<section class="section tone-paper" id="comparison-list">
+			<div class="shell"><div class="list-intro"><h2>Find your fit.</h2><p>{comparisons.length} comparisons organized around real parent decisions.</p></div><div class="guide-grid comparisons-grid">
 				{comparisons.map((comparison) => (
 					<GuideCard
 						href={`/comparisons/${comparison.id}/`}
@@ -72,7 +73,7 @@ const schema = [
 						summary={comparison.data.summary}
 						label={comparison.data.eyebrow}
 					/>
-				))}
+				))}</div>
 			</div>
 		</section>
 
