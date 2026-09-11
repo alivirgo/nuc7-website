@@ -8,7 +8,7 @@ answerPoints:
   - Repeat the same path in the app and on paper.
   - Keep the tone calm and encouraging.
 category: kids
-heroImage: /images/apps/tracelearn-kids-cover.png
+heroImage: /images/apps/tracelearn-kids-cover.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

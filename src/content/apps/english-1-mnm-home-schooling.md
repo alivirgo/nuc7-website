@@ -9,7 +9,7 @@ summary: A bright early-learning companion focused on foundational English pract
 packageName: com.nuc7studios.englishlevel1
 playStoreUrl: https://play.google.com/store/apps/details?id=com.nuc7studios.englishlevel1
 privacySlug: english-1-mnm-home-schooling
-heroImage: /images/apps/english-1-cover.png
+heroImage: /images/apps/english-1-cover.webp
 accent: kids
 highlights:
   - Gentle tracing exercises for early handwriting practice

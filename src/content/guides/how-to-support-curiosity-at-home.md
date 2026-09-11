@@ -8,7 +8,7 @@ answerPoints:
   - Let the child observe before correcting.
   - Connect app prompts to nature, household objects, and daily routines.
 category: kids
-heroImage: /images/apps/curiosity-1-cover.png
+heroImage: /images/apps/curiosity-1-cover.webp
 relatedApps:
   - curiosity-1-mnm-home-schooling
 relatedGuides:

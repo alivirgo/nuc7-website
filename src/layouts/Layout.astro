@@ -92,6 +92,22 @@ const baseSchema = [
 				targets.forEach(target => { target.setAttribute('data-reveal', ''); observer.observe(target); });
 				document.documentElement.classList.add('motion-ready');
 			}
+			const article = document.querySelector('.page-prose');
+			if (article) {
+				const progress = document.createElement('div');
+				progress.className = 'reading-progress';
+				progress.setAttribute('aria-hidden', 'true');
+				document.body.append(progress);
+				const updateProgress = () => {
+					const top = article.getBoundingClientRect().top + window.scrollY;
+					const total = Math.max(article.scrollHeight - window.innerHeight * 0.65, 1);
+					const value = Math.min(100, Math.max(0, ((window.scrollY - top + window.innerHeight * 0.35) / total) * 100));
+					progress.style.width = value + '%';
+				};
+				window.addEventListener('scroll', updateProgress, { passive: true });
+				window.addEventListener('resize', updateProgress);
+				updateProgress();
+			}
 		</script>
 		<script is:inline>
 			(() => {

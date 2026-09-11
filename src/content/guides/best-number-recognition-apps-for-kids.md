@@ -8,7 +8,7 @@ answerPoints:
   - Short repetition is more useful than speed drills.
   - Parents can count real objects after app practice.
 category: kids
-heroImage: /images/apps/math-1-cover.png
+heroImage: /images/apps/math-1-cover.webp
 relatedApps:
   - math-1-mnm-home-schooling
   - tracelearn-kids

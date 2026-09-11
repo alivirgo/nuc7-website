@@ -8,7 +8,7 @@ answerPoints:
   - Low-distraction design helps short practice sessions stay calm.
   - Privacy and ad expectations should be checked before daily use.
 category: privacy
-heroImage: /images/sections/kids-learning.png
+heroImage: /images/sections/kids-learning.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

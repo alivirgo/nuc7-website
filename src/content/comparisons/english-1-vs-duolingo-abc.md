@@ -11,7 +11,7 @@ answerPoints:
 category: kids
 comparisonType: versus
 ourApp: english-1-mnm-home-schooling
-heroImage: /images/apps/english-1-cover.png
+heroImage: /images/apps/english-1-cover.webp
 competitors:
   - name: Duolingo ABC
     url: https://abc.duolingo.com/

@@ -8,7 +8,7 @@ answerPoints:
   - Offline-friendly routines help parents manage screen time.
   - Check each app page and privacy policy for current details.
 category: privacy
-heroImage: /images/apps/tracelearn-kids-cover.png
+heroImage: /images/apps/tracelearn-kids-cover.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

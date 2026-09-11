@@ -11,7 +11,7 @@ answerPoints:
 category: kids
 comparisonType: versus
 ourApp: math-1-mnm-home-schooling
-heroImage: /images/apps/math-1-cover.png
+heroImage: /images/apps/math-1-cover.webp
 competitors:
   - name: SplashLearn
     url: https://www.splashlearn.com/

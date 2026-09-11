@@ -11,7 +11,7 @@ answerPoints:
 category: adults
 comparisonType: versus
 ourApp: why-did-i-open-my-phone
-heroImage: /images/apps/why-phone-cover.png
+heroImage: /images/apps/why-phone-cover.webp
 competitors:
   - name: RescueTime
     url: https://www.rescuetime.com/

@@ -9,7 +9,7 @@ answerPoints:
   - Pair digital tracing with a small paper follow-up.
 category: kids
 ageRange: Around 4 years old
-heroImage: /images/apps/tracelearn-kids-cover.png
+heroImage: /images/apps/tracelearn-kids-cover.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

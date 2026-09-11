@@ -11,7 +11,7 @@ answerPoints:
 category: adults
 comparisonType: versus
 ourApp: ai-maths-calculator
-heroImage: /images/apps/ai-maths-calculator-cover.png
+heroImage: /images/apps/ai-maths-calculator-cover.webp
 competitors:
   - name: Microsoft Math Solver
     url: https://mathsolver.microsoft.com/

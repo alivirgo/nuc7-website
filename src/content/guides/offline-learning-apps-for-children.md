@@ -8,7 +8,7 @@ answerPoints:
   - Parents can better manage when and how the child uses the app.
   - Core practice should remain understandable even without online distractions.
 category: privacy
-heroImage: /images/apps/tracelearn-kids-cover.png
+heroImage: /images/apps/tracelearn-kids-cover.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

@@ -11,7 +11,7 @@ answerPoints:
 category: kids
 comparisonType: versus
 ourApp: tracelearn-kids
-heroImage: /images/apps/tracelearn-kids-cover.png
+heroImage: /images/apps/tracelearn-kids-cover.webp
 competitors:
   - name: Duolingo ABC
     url: https://abc.duolingo.com/

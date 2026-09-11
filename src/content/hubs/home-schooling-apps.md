@@ -8,7 +8,7 @@ answerPoints:
   - "Keep a simple routine: app, conversation, real-world example."
   - Choose by the day's learning goal.
 category: kids
-heroImage: /images/sections/kids-learning.png
+heroImage: /images/sections/kids-learning.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

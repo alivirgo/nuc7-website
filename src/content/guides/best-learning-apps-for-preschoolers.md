@@ -9,7 +9,7 @@ answerPoints:
   - Use the app as a bridge to conversation, paper, and real objects.
 category: kids
 ageRange: Preschool
-heroImage: /images/sections/kids-learning.png
+heroImage: /images/sections/kids-learning.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

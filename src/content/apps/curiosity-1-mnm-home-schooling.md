@@ -6,7 +6,7 @@ order: 4
 featured: false
 tagline: A curiosity-led learning app for early exploration at home.
 summary: Curiosity 1 is in closed testing and explores a broader discovery-focused learning experience inside the MnM Home Schooling family.
-heroImage: /images/apps/curiosity-1-cover.png
+heroImage: /images/apps/curiosity-1-cover.webp
 accent: kids
 availabilityNote: Currently in closed testing. A finalized public privacy page should be added before wider release.
 highlights:

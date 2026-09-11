@@ -8,7 +8,7 @@ answerPoints:
   - Choose apps that match one learning job at a time.
   - Follow app practice with speech, movement, or paper practice.
 category: kids
-heroImage: /images/sections/kids-learning.png
+heroImage: /images/sections/kids-learning.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

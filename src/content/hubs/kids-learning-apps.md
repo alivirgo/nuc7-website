@@ -8,7 +8,7 @@ answerPoints:
   - Useful for preschool, kindergarten-readiness, and home-schooling routines.
   - Privacy policies for public kids apps stay easy to find.
 category: kids
-heroImage: /images/sections/kids-learning.png
+heroImage: /images/sections/kids-learning.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling
