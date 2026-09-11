@@ -9,7 +9,7 @@ answerPoints:
   - Parents should connect app practice to everyday objects and conversation.
 category: kids
 ageRange: Pre-kindergarten
-heroImage: /images/hero-studio.png
+heroImage: /images/notebook-art-v2.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

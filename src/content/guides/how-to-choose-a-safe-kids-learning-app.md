@@ -8,7 +8,7 @@ answerPoints:
   - Prefer focused activities over unrelated content feeds.
   - Confirm whether the app is public or still in testing.
 category: privacy
-heroImage: /images/hero-studio.png
+heroImage: /images/notebook-art-v2.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

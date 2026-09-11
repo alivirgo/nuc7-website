@@ -8,7 +8,7 @@ answerPoints:
   - English practice supports vocabulary and recognition.
   - Number practice supports counting and early math confidence.
 category: kids
-heroImage: /images/hero-studio.png
+heroImage: /images/notebook-art-v2.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

@@ -8,7 +8,7 @@ answerPoints:
   - Closed-testing apps should not be mistaken for public releases.
   - A safe app experience starts with clarity, not hidden complexity.
 category: privacy
-heroImage: /images/hero-studio.png
+heroImage: /images/notebook-art-v2.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

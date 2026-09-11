@@ -8,7 +8,7 @@ answerPoints:
   - Stop when the child finishes a small task.
   - Follow with one offline activity.
 category: parents
-heroImage: /images/hero-studio.png
+heroImage: /images/notebook-art-v2.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

@@ -8,7 +8,7 @@ answerPoints:
   - Use five-minute sessions when the day is full.
   - Let the app start the practice, then finish with parent conversation.
 category: parents
-heroImage: /images/hero-studio.png
+heroImage: /images/notebook-art-v2.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

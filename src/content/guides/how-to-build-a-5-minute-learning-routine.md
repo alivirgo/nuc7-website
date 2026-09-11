@@ -8,7 +8,7 @@ answerPoints:
   - Stop while the child still feels successful.
   - Use a real-world follow-up to make the practice stick.
 category: parents
-heroImage: /images/hero-studio.png
+heroImage: /images/notebook-art-v2.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling
