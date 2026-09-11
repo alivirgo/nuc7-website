@@ -8,7 +8,7 @@ answerPoints:
   - Pairs naturally with parent-led naming, speaking, and tracing practice.
   - Public privacy information is kept available for Google Play and parents.
 category: kids
-heroImage: /images/apps/english-1-cover.webp
+heroImage: /images/collection/english-960.webp
 relatedApps:
   - english-1-mnm-home-schooling
   - tracelearn-kids

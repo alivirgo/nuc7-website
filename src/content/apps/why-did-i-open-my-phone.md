@@ -7,7 +7,7 @@ featured: false
 tagline: A tiny interruption-breaker for parents who want more intentional phone use.
 summary: This closed-testing productivity app helps users pause, remember their intention, and reduce mindless app switching when they pick up their phone.
 privacySlug: why-did-i-open-my-phone
-heroImage: /images/apps/why-phone-cover.webp
+heroImage: /images/collection/phone-960.webp
 accent: adults
 availabilityNote: Currently in closed testing.
 highlights:

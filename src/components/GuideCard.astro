@@ -1,7 +1,9 @@
 ---
+import Artwork from './Artwork.astro';
+import { artworkFor } from '../lib/artwork';
 import { ArrowUpRight } from '@lucide/astro';
 interface Props { href: string; title: string; summary: string; label?: string; }
 const { href, title, summary, label = 'Guide' } = Astro.props;
-const image = /math|number/.test(href) ? '/images/apps/math-1-cover.webp' : /tracing|writing/.test(href) ? '/images/apps/tracelearn-kids-cover.webp' : /privacy|safe|ad-free/.test(href) ? '/images/sections/adults-focus.webp' : '/images/sections/kids-learning.webp';
+const image = artworkFor(href);
 ---
-<a class="guide-card" href={href} data-stats-event="guide-card-click"><div class="guide-image"><img src={image} alt="" width="640" height="400" loading="lazy"/></div><div class="guide-card-content"><span>{label}</span><h3>{title}</h3><p>{summary}</p><div class="guide-read">Read the guide <ArrowUpRight size={19}/></div></div></a>
+<a class="guide-card" href={href} data-stats-event="guide-card-click" data-library-entry data-search={(title + " " + summary).toLowerCase()}><div class="guide-image"><Artwork src={image} sizes="(max-width: 700px) 100vw, 33vw"/></div><div class="guide-card-content"><span>{label}</span><h3>{title}</h3><p>{summary}</p><div class="guide-read">{href.startsWith("/comparisons/") ? "Compare the options" : "Read the guide"} <ArrowUpRight size={19}/></div></div></a>

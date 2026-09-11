@@ -9,7 +9,7 @@ answerPoints:
   - Celebrate completion more than perfect accuracy.
 category: kids
 ageRange: Around 3 years old
-heroImage: /images/apps/tracelearn-kids-cover.webp
+heroImage: /images/collection/tracing-960.webp
 relatedApps:
   - tracelearn-kids
 relatedGuides:

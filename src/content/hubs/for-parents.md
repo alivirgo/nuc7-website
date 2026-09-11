@@ -8,7 +8,7 @@ answerPoints:
   - Keep sessions short enough that the child can finish with confidence.
   - Pair app practice with parent conversation, paper practice, or real household examples.
 category: parents
-heroImage: /images/notebook-art-v2.webp
+heroImage: /images/collection/english-960.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

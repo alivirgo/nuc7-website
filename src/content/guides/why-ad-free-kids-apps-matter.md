@@ -8,7 +8,7 @@ answerPoints:
   - Young children may not understand sponsored prompts.
   - Calm design helps parents supervise app time more easily.
 category: privacy
-heroImage: /images/sections/kids-learning.webp
+heroImage: /images/collection/phone-960.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

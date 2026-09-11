@@ -1,4 +1,5 @@
 ---
+import Artwork from "../../components/Artwork.astro";
 import { getCollection, render } from 'astro:content';
 import { ArrowUpRight, ShieldCheck, Mail } from '@lucide/astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -55,7 +56,7 @@ const schema = [
     <div class="hero-actions">{app.data.status === 'public' && app.data.playStoreUrl ? <a class="button" href={app.data.playStoreUrl} target="_blank" rel="noreferrer" data-stats-event="play-store-click">Get it on Google Play <ArrowUpRight size={19}/></a> : <a class="button" href={'/contact/?app=' + encodeURIComponent(app.data.title) + '&topic=release'} data-stats-event="release-enquiry-click">Ask about availability <Mail size={18}/></a>}<a class="text-link" href="#app-details">Take a closer look &darr;</a></div>
     <div class="product-trust">{privacyHref && <a href={privacyHref}><ShieldCheck size={15}/> Read the privacy policy</a>}<a href="/comparisons/">Compare your options</a></div>
     <dl class="product-facts"><div><dt>Made for</dt><dd>{app.data.category === 'kids' ? 'Little learners' : 'Grown-ups'}</dd></div><div><dt>Platform</dt><dd>Android</dd></div><div><dt>Focus</dt><dd>{answerProfile?.skills[0] ?? category.title}</dd></div></dl>
-   </div><div class="product-art"><img src={app.data.heroImage} alt={app.data.title + ' concept artwork'} width="1024" height="1024" fetchpriority="high"/></div></div>
+   </div><div class="product-art"><Artwork src={app.data.heroImage} alt={app.data.title + " concept artwork"} eager/></div></div>
   </div></section>
   {answerProfile && <section class="section tight finder-band"><div class="shell"><DirectAnswer eyebrow="THE RIGHT FIT" title={'Who is ' + app.data.title + ' for?'} answer={answerProfile.bestFor} points={answerProfile.skills}/></div></section>}
   <section class="section" id="app-details"><div class="shell split-grid"><article class="page-prose"><span class="eyebrow">A CLOSER LOOK</span><h2>Small by design.<br/>Useful by nature.</h2><Content/></article><aside class="info-card"><h3>What to expect</h3><ul class="highlights">{app.data.highlights.map(item => <li>{item}</li>)}</ul>{app.data.availabilityNote && <div class="notice" style="margin-top:28px"><strong>Availability</strong><p>{app.data.availabilityNote}</p></div>}{!privacyHref && <p class="notice" style="margin-top:20px">A public privacy policy is not yet available for this app. Contact the studio for current testing and data-handling details.</p>}{app.data.packageName && <details class="covered-topics"><summary>App identifier</summary><p style="overflow-wrap:anywhere">{app.data.packageName}</p></details>}</aside></div></section>

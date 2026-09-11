@@ -8,7 +8,7 @@ answerPoints:
   - Use repetition gently instead of long lessons.
   - Pair language practice with tracing or speaking.
 category: kids
-heroImage: /images/apps/english-1-cover.webp
+heroImage: /images/collection/english-960.webp
 relatedApps:
   - english-1-mnm-home-schooling
   - tracelearn-kids

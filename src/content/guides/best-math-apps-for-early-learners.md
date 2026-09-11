@@ -8,7 +8,7 @@ answerPoints:
   - Use household objects to make math concrete.
   - Avoid rushing into advanced operations too early.
 category: kids
-heroImage: /images/apps/math-1-cover.webp
+heroImage: /images/collection/math-960.webp
 relatedApps:
   - math-1-mnm-home-schooling
   - tracelearn-kids

@@ -11,7 +11,7 @@ answerPoints:
 category: adults
 comparisonType: versus
 ourApp: ai-maths-calculator
-heroImage: /images/apps/ai-maths-calculator-cover.webp
+heroImage: /images/collection/calculator-960.webp
 competitors:
   - name: Photomath
     url: https://photomath.com/

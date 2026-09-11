@@ -6,7 +6,7 @@ order: 6
 featured: false
 tagline: A faster route from messy problem to workable math help.
 summary: AI Maths Calculator is in closed testing and is positioned as a practical problem-solving companion for parents, older learners, and productivity-minded users.
-heroImage: /images/apps/ai-maths-calculator-cover.webp
+heroImage: /images/collection/calculator-960.webp
 accent: adults
 availabilityNote: Currently in closed testing. Privacy details should be finalized before public launch, especially if remote AI services are used.
 highlights:

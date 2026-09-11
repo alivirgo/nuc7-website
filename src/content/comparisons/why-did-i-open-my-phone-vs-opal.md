@@ -11,7 +11,7 @@ answerPoints:
 category: adults
 comparisonType: versus
 ourApp: why-did-i-open-my-phone
-heroImage: /images/apps/why-phone-cover.webp
+heroImage: /images/collection/phone-960.webp
 competitors:
   - name: Opal
     url: https://www.opal.so/

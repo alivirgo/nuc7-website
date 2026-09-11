@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { ArrowUpRight, ArrowRight, BookOpen, ShieldCheck, Timer } from '@lucide/astro';
+import Artwork from '../components/Artwork.astro';
 import AppCard from '../components/AppCard.astro';
 import AppFinder from '../components/AppFinder.astro';
 import FAQBlock from '../components/FAQBlock.astro';
@@ -15,11 +16,11 @@ const guides = (await getCollection('guides')).filter(g => ['best-learning-apps-
 const pageUrl = new URL('/', Astro.site);
 const schema = [itemListSchema(apps.map(app => ({title: app.data.title, href: '/apps/' + app.id + '/'})), pageUrl), faqsToSchema(siteFaqs, pageUrl)];
 ---
-<Layout title="NUC7 Studios" description="Discover NUC7 Studios: Android learning apps for tracing and early English, thoughtful focus tools, and practical guides for parents. Find your family's next small step." image="/images/studio-playground.webp" schema={schema}>
+<Layout title="NUC7 Studios" description="Discover NUC7 Studios: Android learning apps for tracing and early English, thoughtful focus tools, and practical guides for parents. Find your family's next small step." image="/images/collection/studio-1536.webp" schema={schema}>
  <Header/>
  <main id="main-content">
   <section class="studio-hero">
-   <img class="studio-scene" src="/images/studio-playground.webp" alt="Colorful sculptural letters, numbers and a tracing tablet in a playful learning studio" width="1536" height="1024" fetchpriority="high"/>
+   <img class="studio-scene" src="/images/collection/studio-1536.webp" alt="A red wooden letter A, yellow number three and blue pencil on an open tracing notebook" width="1536" height="1024" fetchpriority="high"/>
    <div class="shell studio-hero-inner">
     <div class="studio-hero-copy"><span class="eyebrow"><span class="live-dot"></span> SMALL APPS. BIG LITTLE MOMENTS.</span>
      <h1>NUC7<br/>Studios<span class="title-dot">.</span></h1>
@@ -31,6 +32,7 @@ const schema = [itemListSchema(apps.map(app => ({title: app.data.title, href: '/
    </div>
   </section>
   <div class="studio-strip"><div class="shell"><span><BookOpen size={18}/> Made for early learning</span><span><Timer size={18}/> Fits real-life routines</span><span><ShieldCheck size={18}/> Clear privacy policies</span><a href="/for-parents/">A good place to begin <ArrowUpRight size={17}/></a></div></div>
+  <nav class="topic-paths shell" aria-label="Explore by interest"><a href="/apps/english-1-mnm-home-schooling/"><Artwork src="/images/collection/english-960.webp" sizes="180px"/><span>First words <ArrowUpRight size={18}/></span></a><a href="/apps/tracelearn-kids/"><Artwork src="/images/collection/tracing-960.webp" sizes="180px"/><span>Little hands <ArrowUpRight size={18}/></span></a><a href="/apps/math-1-mnm-home-schooling/"><Artwork src="/images/collection/math-960.webp" sizes="180px"/><span>Growing minds <ArrowUpRight size={18}/></span></a><a href="/apps/parent-productivity/"><Artwork src="/images/collection/phone-960.webp" sizes="180px"/><span>A clearer day <ArrowUpRight size={18}/></span></a></nav>
   <section class="section" id="explore"><div class="shell">
    <div class="section-heading"><div><span class="eyebrow">01 / THE APP COLLECTION</span><h2 class="section-title">Little steps.<br/><span class="muted">Lovely beginnings.</span></h2></div><p class="section-copy">From the first traced letter to a more intentional day. Find a small tool for the moment you're in.</p></div>
    <div class="featured-grid">{apps.filter(a => a.data.status === 'public').map(app => <AppCard app={app}/>)}</div>
@@ -38,7 +40,7 @@ const schema = [itemListSchema(apps.map(app => ({title: app.data.title, href: '/
   </div></section>
   <section class="section finder-band"><div class="shell"><AppFinder apps={apps}/></div></section>
   <section class="section focus-section"><div class="shell focus-layout">
-   <div class="focus-art"><img src="/images/focus-desk-v2.webp" alt="Why Did I Open My Phone concept artwork" loading="lazy" width="1024" height="1024"/><span class="art-caption">IN THE STUDIO / CLOSED TESTING</span></div>
+   <div class="focus-art"><Artwork src="/images/collection/phone-960.webp" alt="A phone beside a physical pause symbol and timer, conceptual artwork"/><span class="art-caption">IN THE STUDIO / CLOSED TESTING</span></div>
    <div class="focus-copy"><span class="eyebrow">02 / ROOM TO FOCUS</span><h2 class="section-title">For the grown-ups<br/>with 27 tabs open.<br/><em>Mentally, too.</em></h2><p>Life is full. Your phone doesn't have to make it fuller. Meet our in-development tools for clearer intentions and practical problem solving.</p><a class="button" href="/apps/parent-productivity/">Find a little focus <ArrowUpRight size={19}/></a><div class="focus-footnote"><span>WHY DID I OPEN MY PHONE?</span><span>AI MATHS CALCULATOR</span></div></div>
   </div></section>
   <section class="section philosophy"><div class="shell"><span class="eyebrow">03 / OUR KIND OF PROGRESS</span><div class="philosophy-heading"><h2>Less pressure.<br/>More <em>possibility.</em></h2><p>We build companions for everyday life. A chance to try again. A moment to pay attention. Something small that makes the next step easier.</p></div><div class="principles"><div><span>01</span><h3>One clear purpose.</h3><p>Tracing, vocabulary, counting, focus. Every app starts with a specific job.</p></div><div><span>02</span><h3>At your family's pace.</h3><p>Short, repeatable practice that leaves room for life beyond the screen.</p></div><div><span>03</span><h3>Trust is part of it.</h3><p>Published policies and honest availability. Know what you're choosing.</p></div></div></div></section>

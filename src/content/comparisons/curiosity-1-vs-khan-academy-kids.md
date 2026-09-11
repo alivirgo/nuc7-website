@@ -11,7 +11,7 @@ answerPoints:
 category: kids
 comparisonType: versus
 ourApp: curiosity-1-mnm-home-schooling
-heroImage: /images/apps/curiosity-1-cover.webp
+heroImage: /images/collection/curiosity-960.webp
 competitors:
   - name: Khan Academy Kids
     url: https://learn.khanacademy.org/khan-academy-kids/

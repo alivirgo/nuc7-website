@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import FAQBlock from '../../components/FAQBlock.astro';
 import Footer from '../../components/Footer.astro';
+import LibrarySearch from '../../components/LibrarySearch.astro';
 import GuideCard from '../../components/GuideCard.astro';
 import Header from '../../components/Header.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -34,7 +35,7 @@ const schema = [
 	schema={schema}
 >
 	<Header />
-	<main>
+	<main id="main-content">
 		<section class="page-index-hero">
 			<div class="shell">
 				<span class="eyebrow">Parent Guides</span>
@@ -49,7 +50,7 @@ const schema = [
 
 		<section class="section tone-paper" id="guide-list">
 			<div class="shell">
-				<div class="list-intro"><h2>Start with a question.</h2><p>{guides.length} practical answers for the next learning moment.</p></div><div class="guide-grid">
+				<div class="list-intro"><h2>Start with a question.</h2><p>{guides.length} practical answers for the next learning moment.</p></div><LibrarySearch/><div class="guide-grid">
 				{guides.map((guide) => (
 					<GuideCard
 						href={`/guides/${guide.id}/`}

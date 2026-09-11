@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/redesign.css';
 import '@fontsource-variable/manrope';
 import JsonLd from '../components/JsonLd.astro';
 
@@ -13,7 +14,7 @@ interface Props {
 const {
 	title = 'NUC7 Studios',
 	description = 'NUC7 Studios builds thoughtful home-schooling and productivity apps that respect attention, privacy, and everyday routines.',
-	image = '/images/studio-playground.webp',
+	image = '/images/collection/studio-1536.webp',
 	schema = [],
 } = Astro.props;
 
@@ -57,7 +58,7 @@ const baseSchema = [
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		
 		<meta name="theme-color" content="#c1ed72" />
 		<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
 		<meta name="generator" content={Astro.generator} />

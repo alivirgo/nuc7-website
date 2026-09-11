@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import FAQBlock from '../../components/FAQBlock.astro';
 import Footer from '../../components/Footer.astro';
+import LibrarySearch from '../../components/LibrarySearch.astro';
 import GuideCard from '../../components/GuideCard.astro';
 import Header from '../../components/Header.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -51,7 +52,7 @@ const schema = [
 	schema={schema}
 >
 	<Header />
-	<main>
+	<main id="main-content">
 		<section class="page-index-hero">
 			<div class="shell">
 				<span class="eyebrow">App Comparisons</span>
@@ -65,7 +66,7 @@ const schema = [
 		</section>
 
 		<section class="section tone-paper" id="comparison-list">
-			<div class="shell"><div class="list-intro"><h2>Find your fit.</h2><p>{comparisons.length} comparisons organized around real parent decisions.</p></div><div class="guide-grid comparisons-grid">
+			<div class="shell"><div class="list-intro"><h2>Find your fit.</h2><p>{comparisons.length} comparisons organized around real parent decisions.</p></div><LibrarySearch/><div class="guide-grid comparisons-grid">
 				{comparisons.map((comparison) => (
 					<GuideCard
 						href={`/comparisons/${comparison.id}/`}

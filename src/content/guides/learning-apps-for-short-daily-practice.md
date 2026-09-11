@@ -8,7 +8,7 @@ answerPoints:
   - Repetition matters more than long screen sessions.
   - Parent follow-up makes the practice stronger.
 category: parents
-heroImage: /images/sections/kids-learning.webp
+heroImage: /images/collection/english-960.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

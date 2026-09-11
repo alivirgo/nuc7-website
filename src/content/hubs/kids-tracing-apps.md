@@ -8,7 +8,7 @@ answerPoints:
   - Works well as a short pre-writing practice activity.
   - Strong choice before moving into longer paper handwriting tasks.
 category: kids
-heroImage: /images/apps/tracelearn-kids-cover.webp
+heroImage: /images/collection/tracing-960.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

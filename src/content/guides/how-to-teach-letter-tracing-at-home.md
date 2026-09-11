@@ -9,7 +9,7 @@ answerPoints:
   - Use praise for effort, control, and finishing.
 category: kids
 ageRange: Preschool and kindergarten readiness
-heroImage: /images/apps/tracelearn-kids-cover.webp
+heroImage: /images/collection/tracing-960.webp
 relatedApps:
   - tracelearn-kids
   - english-1-mnm-home-schooling

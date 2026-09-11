@@ -1,4 +1,5 @@
 ---
+import Artwork from "./Artwork.astro";
 import type { CollectionEntry } from 'astro:content';
 import { ArrowUpRight, Sparkles } from '@lucide/astro';
 interface Props { apps: CollectionEntry<'apps'>[]; }
@@ -7,7 +8,7 @@ const goals = [{value:'tracing',label:'Letters & tracing',id:'tracelearn-kids'},
 ---
 <app-finder id="finder" class="app-finder">
  <div><span class="eyebrow"><Sparkles size={18}/> A LITTLE DIRECTION</span><h2 class="section-title">Find your<br/><em>starting point.</em></h2><p>What would you like a little help with?</p><label for="learning-goal">Your goal</label><select id="learning-goal">{goals.map(goal => <option value={goal.value}>{goal.label}</option>)}</select><a class="text-link finder-all" href="/apps/">Browse the whole collection <ArrowUpRight size={17}/></a></div>
- <div class="finder-results" aria-live="polite" aria-atomic="true">{goals.map((goal,index) => { const app = apps.find(a => a.id === goal.id); return app && <article class="finder-result" data-goal={goal.value} hidden={index !== 0}><img src={app.data.heroImage} alt={app.data.title} width="400" height="300" loading="lazy"/><div><span class:list={['pill',app.data.status]}>{app.data.status === 'public' ? 'Available on Google Play' : 'In closed testing'}</span><h3>{app.data.title}</h3><p>{app.data.summary}</p><a class="button" href={'/apps/' + app.id + '/'} data-stats-event="finder-result-click">{app.data.status === 'public' ? 'Explore this app' : 'Preview this app'} <ArrowUpRight size={18}/></a></div></article>; })}</div>
+ <div class="finder-results" aria-live="polite" aria-atomic="true">{goals.map((goal,index) => { const app = apps.find(a => a.id === goal.id); return app && <article class="finder-result" data-goal={goal.value} hidden={index !== 0}><Artwork src={app.data.heroImage} /><div><span class:list={['pill',app.data.status]}>{app.data.status === 'public' ? 'Available on Google Play' : 'In closed testing'}</span><h3>{app.data.title}</h3><p>{app.data.summary}</p><a class="button" href={'/apps/' + app.id + '/'} data-stats-event="finder-result-click">{app.data.status === 'public' ? 'Explore this app' : 'Preview this app'} <ArrowUpRight size={18}/></a></div></article>; })}</div>
  <noscript><p><a href="/apps/">See every app and its learning goal in the full collection.</a></p></noscript>
 </app-finder>
 <script>

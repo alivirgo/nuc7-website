@@ -2,4 +2,18 @@
 interface Props { headings: {depth: number; slug: string; text: string}[]; }
 const { headings } = Astro.props;
 ---
-{headings.length > 0 && <nav class="article-toc" aria-label="On this page"><strong>ON THIS PAGE</strong>{headings.filter(heading => heading.depth === 2).map(heading => <a href={'#' + heading.slug}>{heading.text}</a>)}<a href="/apps/#finder">Find an app for your family &rarr;</a></nav>}
+<nav class="article-toc" aria-label="On this page"><strong>{headings.some(heading => heading.depth === 2) ? "ON THIS PAGE" : "KEEP EXPLORING"}</strong>{headings.filter(heading => heading.depth === 2).map(heading => <a href={'#' + heading.slug}>{heading.text}</a>)}<a href="/apps/#finder">Find an app for your family &rarr;</a><a href="/guides/">Browse the parent notebook &rarr;</a><a href="/privacy-policies/">Review app privacy policies &rarr;</a></nav>
+<script>
+ const links = document.querySelectorAll<HTMLAnchorElement>('.article-toc a[href^="#"]');
+ if ('IntersectionObserver' in window && links.length) {
+  const observer = new IntersectionObserver(entries => {
+   const entry = entries.find(item => item.isIntersecting);
+   if (!entry) return;
+   links.forEach(link => {
+    if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+   });
+  }, { rootMargin: '-100px 0px -60% 0px' });
+  links.forEach(link => { const target = document.getElementById(decodeURIComponent(link.hash.slice(1))); if(target) observer.observe(target); });
+ }
+</script>

@@ -20,6 +20,7 @@
     "astro": "^6.4.4"
   },
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
     "decap-server": "^3.8.0"
   }
 }

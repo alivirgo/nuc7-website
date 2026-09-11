@@ -8,7 +8,7 @@ answerPoints:
   - Connect number symbols to spoken number words.
   - Keep practice calm and low-pressure.
 category: kids
-heroImage: /images/apps/math-1-cover.webp
+heroImage: /images/collection/math-960.webp
 relatedApps:
   - math-1-mnm-home-schooling
   - tracelearn-kids

@@ -31,3 +31,6 @@ nuc7-vault-remote/
 .wrangler-preview.log
 .astro-preview.log
 tmp-*.png
+
+# Local visual verification
+artifacts/

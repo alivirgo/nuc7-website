@@ -9,7 +9,7 @@ summary: TraceLearn Kids is a child-friendly tracing app built to support founda
 packageName: com.nuc7studios.tracelearnkids
 playStoreUrl: https://play.google.com/store/apps/details?id=com.nuc7studios.tracelearnkids
 privacySlug: tracelearn-kids
-heroImage: /images/apps/tracelearn-kids-cover.webp
+heroImage: /images/collection/tracing-960.webp
 accent: kids
 highlights:
   - Designed for guided tracing and recognition practice

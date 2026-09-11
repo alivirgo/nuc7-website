@@ -1,0 +1,20 @@
+---
+import { Search } from '@lucide/astro';
+---
+<library-search class="library-search"><label for="notebook-search"><Search size={20}/><input id="notebook-search" type="search" placeholder="Search by topic or question" aria-label="Search articles"/></label><p role="status" aria-live="polite" data-search-status></p></library-search>
+<script>
+class LibrarySearch extends HTMLElement {
+ connectedCallback() {
+  const input = this.querySelector('input');
+  const status = this.querySelector('[data-search-status]');
+  input?.addEventListener('input', () => {
+   const words = input.value.toLowerCase().trim().split(/\s+/);
+   const entries = document.querySelectorAll<HTMLElement>('[data-library-entry]');
+   let count = 0;
+   entries.forEach(entry => { entry.hidden = !words.every(word => entry.dataset.search?.includes(word)); if (!entry.hidden) count++; });
+   if (status) status.textContent = input.value ? `${count} ${count === 1 ? 'article' : 'articles'} found${count === 0 ? '. Try a broader topic.' : '.'}` : '';
+  });
+ }
+}
+if (!customElements.get('library-search')) customElements.define('library-search', LibrarySearch);
+</script>

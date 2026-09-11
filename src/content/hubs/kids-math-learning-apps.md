@@ -8,7 +8,7 @@ answerPoints:
   - Useful when parents want gentle practice before formal worksheets.
   - Should be paired with real-world counting examples at home.
 category: kids
-heroImage: /images/apps/math-1-cover.webp
+heroImage: /images/collection/math-960.webp
 relatedApps:
   - math-1-mnm-home-schooling
   - tracelearn-kids
