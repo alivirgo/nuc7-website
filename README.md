@@ -1,3 +1,5 @@
+[![Hits](https://hits.sh/github.com/alivirgo/nuc7-website.svg)](https://hits.sh/github.com/alivirgo/nuc7-website/)
+
 # NUC7 Studios Website
 
 Rebuilt as an Astro site for `nuc7.com`, with:
