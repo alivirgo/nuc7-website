@@ -26,13 +26,14 @@ const SECURITY_HEADERS: Record<string, string> = {
 const PUBLIC_CSP = [
 	"default-src 'self'",
 	"base-uri 'self'",
-	"connect-src 'self'",
+	"connect-src 'self' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://adservice.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com",
 	"font-src 'self' data:",
 	"form-action 'self' https://github.com",
 	"frame-ancestors 'none'",
+	"frame-src https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://adservice.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com",
 	"img-src 'self' data: https:",
 	"object-src 'none'",
-	"script-src 'self' 'unsafe-inline'",
+	"script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://adservice.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com",
 	"style-src 'self' 'unsafe-inline'",
 	'upgrade-insecure-requests',
 ].join('; ');
